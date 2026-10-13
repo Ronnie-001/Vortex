@@ -8,7 +8,7 @@ import (
 
 // DB Dependency injection; share cassandra session with other services.
 type DB struct {
-	dbSession *gocql.Session
+	*gocql.Session
 }
 
 func NewSession() (*DB, error) {
@@ -23,11 +23,5 @@ func NewSession() (*DB, error) {
 		return nil, fmt.Errorf("[ERROR] Failed to create new cassandra session: %v", err)
 	}
 
-	return &DB{dbSession: session}, nil
-}
-
-func (d *DB) Close() {
-	if d.dbSession != nil {
-		d.dbSession.Close()
-	}
+	return &DB{Session: session}, nil
 }

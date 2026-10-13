@@ -5,7 +5,7 @@ import (
 	"log"
 	"net"
 
-	"vortex/internal/configs"
+	// "vortex/internal/configs"
 	pb "vortex/proto/v1"
 
 	"google.golang.org/grpc"
@@ -24,11 +24,13 @@ func (s *server) SayHelloAgain(cxt context.Context, req *pb.HelloRequest) (*pb.H
 }
 
 func main() {
-
 	// Create new db session
-	session, _ := configs.NewSession()
-	
-	defer session.Close()
+	// session, _ := configs.NewSession()
+
+	// TODO: test session connection; insert some data.
+	//session.Query("INSERT INTO vortex.tasks (taskid, priority, status, retry_count, execution_time, last_executed) VALUES (6e1fc47d-48e8-4b50-adbc-b825856768a5, 1, 'COMPLETED', 3, 0m0s, '00:00:00');")
+
+	// defer session.Close()
 
 	// Open the connection, listens on port 8080
 	lis, err := net.Listen("tcp", ":8080")
