@@ -9,7 +9,7 @@ docker image rm ronnie178/vortex-worker:latest
 sleep 1
 
 echo "[IMAGE UPDATE] tagging new docker image"
-docker image tag vortexd:latest ronnie178/vortex-worker:latest
+docker image tag vortex-worker:latest ronnie178/vortex-worker:latest
 sleep 0.75
 
 echo "[IMAGE UPDATE] propagating change to nodes"

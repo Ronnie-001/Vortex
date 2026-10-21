@@ -13,9 +13,8 @@ func main() {
 	
 	var opts []grpc.DialOption
 	opts = append(opts, grpc.WithTransportCredentials(insecure.NewCredentials()))
-
 	// Listen in on the vortex service.
-	conn, err := grpc.NewClient("vortexd-service.vortex.svc.cluster.local:80", opts...)
+	conn, err := grpc.NewClient("dns:///10.96.171.122:80", opts...)
 	if err != nil {
 		log.Fatalf("[ERROR] Unable to create a new gPRC client: %v", err)
 	}
