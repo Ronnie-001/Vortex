@@ -14,5 +14,5 @@ A distributed task-scheduler written in Golang, focusing on performance and scal
 The following diagram gives a visual representation of Vortex's architecture:
 
 <p align="center">
-  <img src="assets/vortex_diagram.png" alt="Vortex Diagram" width="400">
+  <img src="assets/vortex_diagram.png" alt="Vortex Diagram" width="700">
 </p>
