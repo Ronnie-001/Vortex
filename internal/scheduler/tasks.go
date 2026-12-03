@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"vortex/internal/configs"
 
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
 )
@@ -22,14 +23,14 @@ func printTask(task *Task) {
 	fmt.Printf(" task id: %v\n execution time: %v\n job name: %s\n priority: %d\n retry count: %d\n status: %s\n", task.TaskID, task.ExecutionTime, task.JobName, task.Priority, task.RetryCount, task.Status)
 }
 
-func GetTask(ctx *context.Context, session *gocql.Session) (*Task, error) {
+func GetTask(ctx *context.Context, db *configs.DB) (*Task, error) {
 	
 	task := &Task{}
 	query := `SELECT task_id, execution_time, job_name, priority, retry_count, status
 			  FROM vortex.tasks
 			  WHERE status = 'PENDING' LIMIT 1 ALLOW FILTERING`
 
-	err := session.Query(query).ScanContext(
+	err := db.Query(query).ScanContext(
 						*ctx,
 						&task.TaskID,
 						&task.ExecutionTime,

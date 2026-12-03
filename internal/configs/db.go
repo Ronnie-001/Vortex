@@ -9,13 +9,13 @@ import (
 
 // DB Dependency injection; share cassandra session with other services.
 type DB struct {
-	cassandra *gocql.Session
+	*gocql.Session
 }
 
 func NewSession() (*DB, error) {
 	cluster := gocql.NewCluster("cassandra-service.vortex.svc.cluster.local")
-	cluster.Keyspace = "vortex"
-	cluster.Timeout = 5 * time.Second
+	cluster.Port = 9042
+	cluster.Timeout = 10 * time.Second
 	cluster.Authenticator = gocql.PasswordAuthenticator{
 		Username: "cassandra",
 		Password: "cassandra",

@@ -5,13 +5,12 @@ import (
 	"context"
 	"log"
 	"net"
-	"time"
 
 	pb "vortex/proto/v1"
-	"github.com/apache/cassandra-gocql-driver/v2"
 	"google.golang.org/grpc"
 
 	"vortex/internal/scheduler"
+	"vortex/internal/configs"
 )
 
 type server struct {
@@ -28,20 +27,9 @@ func (s *server) SayHelloAgain(cxt context.Context, req *pb.HelloRequest) (*pb.H
 
 func main() {
 	// Create new db session
-	cluster := gocql.NewCluster("cassandra-service.vortex.svc.cluster.local")
-	cluster.Port = 9042
-	cluster.Timeout = 10 * time.Second
-	cluster.Authenticator = gocql.PasswordAuthenticator{
-		Username: "cassandra",
-		Password: "cassandra",
-	}
-
-	session, err := cluster.CreateSession()
-	if err != nil {
-		log.Fatalf("[ERROR] Failed to create cassandra session!: %v", err)
-	}
-
-	defer session.Close()
+	db, _ := configs.NewSession()
+	
+	defer db.Close()
 
 	ctx := context.Background()
 
@@ -57,8 +45,7 @@ func main() {
 	
 	log.Printf("vortexd server listening on port: %v", lis.Addr())
 	
-	// TODO: Test this later
-	task, err := scheduler.GetTask(&ctx, session)
+	task, err := scheduler.GetTask(&ctx, db)
 	if err != nil {
 		panic("Unable to get task from database!")
 	}
