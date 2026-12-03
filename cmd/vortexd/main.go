@@ -1,14 +1,17 @@
 package main
 
 import (
+	"fmt"
 	"context"
 	"log"
 	"net"
+	"time"
 
-	"vortex/internal/configs"
 	pb "vortex/proto/v1"
-
+	"github.com/apache/cassandra-gocql-driver/v2"
 	"google.golang.org/grpc"
+
+	"vortex/internal/scheduler"
 )
 
 type server struct {
@@ -25,12 +28,22 @@ func (s *server) SayHelloAgain(cxt context.Context, req *pb.HelloRequest) (*pb.H
 
 func main() {
 	// Create new db session
-	session, _ := configs.NewSession()
+	cluster := gocql.NewCluster("cassandra-service.vortex.svc.cluster.local")
+	cluster.Port = 9042
+	cluster.Timeout = 10 * time.Second
+	cluster.Authenticator = gocql.PasswordAuthenticator{
+		Username: "cassandra",
+		Password: "cassandra",
+	}
+
+	session, err := cluster.CreateSession()
+	if err != nil {
+		log.Fatalf("[ERROR] Failed to create cassandra session!: %v", err)
+	}
 
 	defer session.Close()
 
-	// TODO: test session connection; insert some data.
-	session.Query("INSERT INTO vortex.tasks (taskid, priority, status, retry_count, execution_time, last_executed) VALUES (6e1fc47d-48e8-4b50-adbc-b825856768a5, 1, 'COMPLETED', 3, 0m0s, '00:00:00');")
+	ctx := context.Background()
 
 	// Open the connection, listens on port 8080
 	lis, err := net.Listen("tcp", ":8080")
@@ -43,7 +56,15 @@ func main() {
 	pb.RegisterGreeterServer(serv, &server{})
 	
 	log.Printf("vortexd server listening on port: %v", lis.Addr())
+	
+	// TODO: Test this later
+	task, err := scheduler.GetTask(&ctx, session)
+	if err != nil {
+		panic("Unable to get task from database!")
+	}
 
+	fmt.Printf("Task ID: %v", task.TaskID)
+	
 	// Send the data
 	if err := serv.Serve(lis); err != nil {
 		log.Fatalf("[ERROR] Unable to send data to client: %v", err)

@@ -34,8 +34,8 @@ metadata:
   labels:
     app: cassandra
 spec:
-  serviceName: cassandra-service
-  replicas: 1
+  serviceName: "cassandra-service"
+  replicas: 3
   selector:
     matchLabels:
       app: cassandra
@@ -44,8 +44,6 @@ spec:
       labels:
         app: cassandra
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: vortex-cluster-worker
       terminationGracePeriodSeconds: 150
       containers:
         - name: cassandra
@@ -65,7 +63,7 @@ spec:
               memory: "2Gi"
             requests:
               memory: "2Gi"
-              cpu: "2000m"
+              cpu: "1000m"
           env:
             - name: POD_IP
               valueFrom:
@@ -126,8 +124,6 @@ spec:
       labels:
         app: vortexd
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: vortex-cluster-worker
       terminationGracePeriodSeconds: 30
       containers:
         - name: vortexd
@@ -159,8 +155,6 @@ spec:
       labels:
         app: worker
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: vortex-cluster-worker
       terminationGracePeriodSeconds: 30
       containers:
         - name: vortex-worker
@@ -171,3 +165,18 @@ spec:
               value: "vortexd-service:80"
             - name: CASSANDRA_HOSTS
               value: "cassandra-service"
+---
+# =====================================================================
+# 6. TESTING POD
+# =====================================================================
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnsutils
+  namespace: vortex
+spec:
+  containers:
+  - name: dnsutils
+    image: registry.k8s.io/e2e-test-images/agnhost:2.39
+    imagePullPolicy: IfNotPresent
+  restartPolicy: Always

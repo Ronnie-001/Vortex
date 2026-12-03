@@ -1,6 +1,7 @@
 package main
 
-import ( "context"
+import ( 
+	"context"
 	"fmt"
 	"log"
 	pb "vortex/proto/v1"
@@ -14,7 +15,7 @@ func main() {
 	var opts []grpc.DialOption
 	opts = append(opts, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	// Listen in on the vortex service.
-	conn, err := grpc.NewClient("dns:///10.96.171.122:80", opts...)
+	conn, err := grpc.NewClient("vortexd-service:80", opts...)
 	if err != nil {
 		log.Fatalf("[ERROR] Unable to create a new gPRC client: %v", err)
 	}

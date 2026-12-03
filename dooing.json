@@ -1,1 +1,1 @@
-[{"category":"","created_at":1790352233,"depth":0,"done":false,"id":"1790352233_8474","in_progress":false,"notes":"","text":"Insert data into cassandra through code."}]
+[{"category":"","completed_at":1796321433,"created_at":1793707343,"depth":0,"done":true,"id":"1793707343_5218","in_progress":false,"notes":"","text":"Implement getting a task from cassandra"},{"category":"","completed_at":1796321432,"created_at":1795770454,"depth":0,"done":true,"id":"1795770454_7070","in_progress":false,"notes":"","text":"[TESTING] GetTask function from database."}]
